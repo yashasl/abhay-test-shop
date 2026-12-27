@@ -5,8 +5,8 @@ export const products = Router();
 
 // List the products of one category.
 products.get("/", (req, res) => {
-  const sql = `SELECT id, name, price FROM products WHERE category = '${req.query.category}' ORDER BY id`;
-  const rows = db.prepare(sql).all();
+  const sql = `SELECT id, name, price FROM products WHERE category = ? ORDER BY id`;
+  const rows = db.prepare(sql).all(req.query.category);
   res.json(rows);
 });
 
