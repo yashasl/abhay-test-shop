@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { Router } from "express";
 
 export const account = Router();
@@ -10,7 +10,7 @@ export function hashPassword(password) {
 
 // Create the code that is sent in a "forgot password" email.
 export function createResetToken() {
-  const resetToken = Math.random().toString(36).slice(2);
+  const resetToken = randomBytes(16).toString("hex");
   return resetToken;
 }
 
